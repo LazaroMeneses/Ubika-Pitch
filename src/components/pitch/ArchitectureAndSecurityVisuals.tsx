@@ -10,7 +10,7 @@ export function ArchitectureVisual() {
       title: 'Web Mobile-First + Android (Base única)',
       points: [
         'React 19 + TypeScript estricto + Vite 6 + Tailwind CSS v4',
-        'UX móvil nativa (barra inferior de 5 pestañas y sheets) lista para Capacitor Android',
+        'App Android nativa compilada con Capacitor 7 (app.ubika.memory, APK real verificado)',
         '10/10 servicios de dominio desacoplados + caché reactiva con React Query',
       ],
     },
@@ -132,7 +132,7 @@ export function SecurityVisual() {
           <h3 className="font-sans text-sm font-semibold text-navy">
             Control de acceso basado en roles (RBAC aplicado en RLS + Copiloto IA)
           </h3>
-          <span className="font-mono text-[11px] text-ink-muted">4 roles · 56 tests en verde</span>
+          <span className="font-mono text-[11px] text-ink-muted">4 roles · 58 tests en verde</span>
         </div>
 
         <div className="mb-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">

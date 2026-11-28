@@ -4,7 +4,7 @@
 > *Connected knowledge. Shared intelligence.*  
 > *Aviso:* **UBIKA** es un nombre provisional sujeto a validación legal y de marca.
 
-Presentación ejecutiva interactiva de **12 diapositivas (10–12 min)** dirigida a **clientes piloto B2B e inversionistas**, conectada al MVP en producción en [ubika-nine.vercel.app](https://ubika-nine.vercel.app) (**9 de 10 etapas ya operativas en vivo**).
+Presentación ejecutiva interactiva de **12 diapositivas (10–12 min)** dirigida a **clientes piloto B2B e inversionistas**, conectada al MVP en producción en [ubika-nine.vercel.app](https://ubika-nine.vercel.app) (**10 de 10 etapas completadas — Web en vivo + APK Android Capacitor 7**).
 
 ---
 

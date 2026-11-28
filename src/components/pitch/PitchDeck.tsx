@@ -737,17 +737,17 @@ function renderSlideBody(slideId: string): ReactNode {
           <div className="rounded-xl border border-mint/30 bg-mint/5 p-5">
             <div className="flex items-center justify-between">
               <h2 className="font-sans text-base font-semibold text-navy">
-                Ya construido y desplegado (Etapas 1–9)
+                MVP 0.1 completado al 100 % (Etapas 1–10)
               </h2>
-              <Badge variant="verified">En vivo hoy</Badge>
+              <Badge variant="verified">10/10 · En vivo</Badge>
             </div>
             <ul className="mt-4 space-y-2.5 text-xs text-navy">
               {[
-                'E1–E5: Arquitectura SaaS, 16 tablas Supabase con RLS (8 migraciones), Storage privado, Auth instantáneo y Onboarding multi-tenant.',
-                'E6–E7: Dashboard real, Settings RBAC, borrado seguro de cuenta e ingesta verificada PDF/DOCX/TXT/MD con chunking + vectores pgvector (1536d).',
-                'E8 + IA Gemini: UBIKA Assistant en producción (/api/* en Vercel) con búsqueda híbrida, reportes ejecutivos guardables en Memory y acciones operativas gobernadas por RBAC.',
-                'E9: Módulos completos de Projects, Decisions y Processes con vínculos N:M a documentos, diseño responsive móvil nativo y 10/10 servicios desacoplados.',
-                'Calidad verificada: TypeScript estricto, ESLint (0 errores) y 56 pruebas automatizadas en 13 suites Vitest en verde.',
+                'E1–E6: Arquitectura SaaS, 16 tablas Supabase con RLS (8 migraciones), Storage privado, Auth instantáneo, Onboarding multi-tenant, Dashboard real y Settings RBAC.',
+                'E7–E8 + IA Gemini: Ingesta verificada PDF/DOCX/TXT/MD + pgvector (1536d) y UBIKA Assistant en producción con reportes guardables en Memory y acciones gobernadas por RBAC.',
+                'E9: Módulos operativos completos de Projects, Decisions y Processes con vínculos N:M a documentos, borrado seguro de cuenta y 10/10 servicios desacoplados.',
+                'E10 (Android): App nativa Capacitor 7 (app.ubika.memory) con íconos y splash UBIKA, botón Atrás, StatusBar Deep Navy y APK debug real compilado con JDK 21.',
+                'Calidad verificada: TypeScript estricto, ESLint (0 errores) y 58 pruebas automatizadas en 14 suites Vitest en verde.',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-mint-dark" />
@@ -760,26 +760,26 @@ function renderSlideBody(slideId: string): ReactNode {
           <div className="rounded-xl border border-border-subtle bg-cloud p-5">
             <div className="flex items-center justify-between">
               <h2 className="font-sans text-base font-semibold text-navy">
-                Cierre del MVP y evolución Post-MVP
+                Hoja de ruta Post-MVP (Escala B2B)
               </h2>
-              <Badge variant="info">Siguiente entrega</Badge>
+              <Badge variant="info">Próximas fases</Badge>
             </div>
             <ul className="mt-4 space-y-3 text-xs text-ink-secondary">
               {[
                 {
-                  stage: 'Etapa 10 · Próxima',
-                  title: 'App Android nativa con Capacitor (APK)',
-                  desc: 'Empaquetado de la misma base React móvil con áreas seguras, carga de archivos y compilación del APK de prueba (JDK 21).',
+                  stage: 'Fase 1.1 · Pilotos',
+                  title: 'Cohorte piloto B2B + distribución Android',
+                  desc: 'Validación operativa con empresas reales en web y APK Android, calibración de métricas y publicación en Google Play interno.',
                 },
                 {
-                  stage: 'Fase 1.1 · Post-MVP',
+                  stage: 'Fase 1.2 · Conectores',
                   title: 'Conectores externos y grafo Mycelium en vivo',
                   desc: 'Sincronización guiada de fuentes corporativas (Google Drive, Notion, Slack) y despliegue productivo del proxy Mycelium.',
                 },
                 {
-                  stage: 'Fase 1.2 · Escala B2B',
-                  title: 'Cohorte piloto y capacidades Enterprise',
-                  desc: 'Calibración de planes SaaS con empresas piloto, SSO corporativo, políticas de retención documental y auditoría ampliada.',
+                  stage: 'Fase 1.3 · Enterprise',
+                  title: 'Gobierno corporativo y planes SaaS',
+                  desc: 'SSO empresarial, políticas de retención documental, permisos por departamento y auditoría ampliada.',
                 },
               ].map((step) => (
                 <li key={step.stage} className="flex items-start gap-2.5">
@@ -814,9 +814,9 @@ function renderSlideBody(slideId: string): ReactNode {
                 Convierte el conocimiento disperso de tu empresa en memoria compartida.
               </h1>
               <p className="text-sm leading-relaxed text-neutral-gray sm:text-base">
-                El workspace completo con Memory, búsqueda semántica y Copiloto Operativo ya está
-                en vivo hoy en producción. Invitamos a empresas piloto e inversionistas a probarlo
-                en minutos mientras cerramos el empaquetado Android (Etapa 10).
+                El MVP 0.1 completo (10/10 etapas) —web multi-tenant, búsqueda semántica, Copiloto
+                Operativo y APK de Android— ya está listo hoy. Invitamos a empresas piloto e
+                inversionistas a probarlo en minutos.
               </p>
               <div className="flex flex-wrap gap-3 pt-2 print:hidden">
                 <a

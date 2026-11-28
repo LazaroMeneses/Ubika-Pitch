@@ -107,7 +107,7 @@ export const PITCH_SLIDES: readonly PitchSlideMeta[] = [
     duration: '1:10 min',
     audienceFocus: 'Técnico / Enterprise',
     speakerNotes:
-      'Destaca tres decisiones de ingeniería ya verificadas en producción: 1) Base única Web responsive móvil + Capacitor Android, 2) Supabase multi-tenant (16 tablas RLS, 8 migraciones, pgvector 1536 dims + FTS español + Storage privado), 3) Rutas privadas Vercel /api/* con Google Gemini (gemini-flash-lite-latest + gemini-embedding-001) tras adaptadores intercambiables (AIProviderAdapter y MemoryEngineAdapter para Mycelium).',
+      'Destaca tres decisiones de ingeniería ya verificadas en producción: 1) Base única Web responsive móvil + App Android compilada con Capacitor 7 (APK real app.ubika.memory), 2) Supabase multi-tenant (16 tablas RLS, 8 migraciones, pgvector 1536 dims + FTS español + Storage privado), 3) Rutas privadas Vercel /api/* con Google Gemini (gemini-flash-lite-latest + gemini-embedding-001) tras adaptadores intercambiables (AIProviderAdapter y MemoryEngineAdapter para Mycelium).',
   },
   {
     number: 8,
@@ -143,11 +143,11 @@ export const PITCH_SLIDES: readonly PitchSlideMeta[] = [
     number: 11,
     id: 'traction-roadmap',
     eyebrow: '10 · Estado real y Roadmap',
-    title: '9 de 10 etapas del MVP 0.1 construidas, probadas (56 tests) y en producción.',
+    title: '10 de 10 etapas del MVP 0.1 completadas, probadas (58 tests), web en vivo y APK Android compilado.',
     duration: '1:00 min',
     audienceFocus: 'Todos',
     speakerNotes:
-      'Aquí generas máxima credibilidad: 9 de 10 etapas ya funcionan en vivo en ubika-nine.vercel.app (Memory PDF/DOCX/TXT/MD, pgvector + Gemini AI, Copiloto operativo con reportes y acciones RBAC, Projects/Decisions/Processes, diseño responsive móvil nativo y 56 pruebas automatizadas en verde). Solo resta la Etapa 10 (APK Android con Capacitor) antes de abrir conectores externos en Fase 1.1.',
+      'Aquí generas máxima credibilidad: el 100% del MVP 0.1 (10 de 10 etapas) está completado, verificado con 58 pruebas automatizadas en 14 suites, desplegado en producción en ubika-nine.vercel.app y empaquetado como APK real de Android con Capacitor 7 (app.ubika.memory). Lo siguiente es activar la cohorte piloto y sumar conectores externos en Fase 1.1.',
   },
   {
     number: 12,

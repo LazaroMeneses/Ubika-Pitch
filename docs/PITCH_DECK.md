@@ -1,6 +1,6 @@
 # UBIKA — Pitch Deck Ejecutivo & Guión del Presentador
 
-> **Versión:** MVP 0.1 (Etapas 1–9 + IA Gemini + Copiloto Operativo en vivo) · Presentación detallada (10–12 minutos)  
+> **Versión:** MVP 0.1 Completo (Etapas 1–10 + IA Gemini + Copiloto Operativo + APK Android) · Presentación detallada (10–12 minutos)  
 > **Audiencia:** Mixta (Clientes Piloto B2B + Inversionistas)  
 > **MVP en producción:** `https://ubika-nine.vercel.app`  
 > **Pitch interactivo:** Soporta Modo Slides (`←`/`→`), Modo Lectura continua, Guión con tecla `N` e impresión a PDF.  
@@ -81,15 +81,16 @@
   - *Enterprise:* aislamiento dedicado, elección de proveedor LLM/grafo, políticas de retención, SSO y SLA.
 
 ### Slide 11 — Estado Real Verificable y Roadmap (`1:00 min`)
-- **Ya construido y desplegado en producción (9 de 10 etapas — Etapas 1–9 + IA + Copiloto):**
+- **MVP 0.1 completado al 100 % (10 de 10 etapas — Web en vivo + APK Android):**
   - Workspace completo en `ubika-nine.vercel.app` con 10/10 servicios desacoplados.
   - 16 tablas Supabase con RLS (8 migraciones), ingesta verificada PDF/DOCX/TXT/MD y vectores `pgvector` (1536d).
-  - Google Gemini en vivo vía `/api/*`, Copiloto Operativo con reportes y acciones RBAC, rediseño responsive móvil y eliminación segura de cuenta.
-  - **56 pruebas automatizadas (`Vitest`, 13 suites)** + `typecheck` + `eslint` (0 errores) en verde.
-- **Cierre inmediato y evolución Post-MVP:**
-  - **Etapa 10 (Próxima):** Empaquetado nativo Android con Capacitor + compilación de APK de prueba (JDK 21).
-  - **Fase 1.1 (Post-MVP):** Conectores automáticos externos (Google Drive, Notion, Slack) y despliegue productivo del proxy Mycelium.
-  - **Fase 1.2 (Escala B2B):** Cohorte de empresas piloto, calibración comercial y capacidades Enterprise (SSO/retención).
+  - Google Gemini en vivo vía `/api/*`, Copiloto Operativo con reportes y acciones RBAC, diseño responsive móvil y eliminación segura de cuenta.
+  - **App Android nativa con Capacitor 7 (`app.ubika.memory`)**: íconos y splash UBIKA, ciclo de vida nativo y APK debug real compilado con JDK 21.
+  - **58 pruebas automatizadas (`Vitest`, 14 suites)** + `typecheck` + `eslint` (0 errores) en verde.
+- **Hoja de ruta Post-MVP:**
+  - **Fase 1.1 (Pilotos):** Cohorte piloto B2B en Web + Android y distribución interna en Google Play.
+  - **Fase 1.2 (Conectores):** Conectores automáticos externos (Google Drive, Notion, Slack) y despliegue productivo del proxy Mycelium.
+  - **Fase 1.3 (Enterprise):** Calibración comercial SaaS, SSO corporativo, políticas de retención documental y auditoría ampliada.
 
 ### Slide 12 — Llamado a la Acción (`0:45 min`)
 - **Para empresas piloto:** Registro directo en menos de un minuto para probar documentos, proyectos y copiloto operativo en un entorno aislado.
@@ -118,4 +119,4 @@
 3. **¿Cómo evitan fugas de datos entre empresas clientes?**  
    Todas las entidades llevan `organization_id`, las 16 tablas exigen Row Level Security, las relaciones usan claves compuestas `(organization_id, id)` y los archivos residen en un bucket privado accesible solo con Signed URLs verificadas.
 4. **¿Qué tan avanzado está el producto hoy?**  
-   **Nueve de diez etapas del MVP 0.1** ya están implementadas, cubiertas por **56 pruebas automatizadas** y desplegadas en producción en Vercel sobre Supabase real con Google Gemini y `pgvector` activos. Solo resta la Etapa 10 (compilación del APK Android con Capacitor).
+   **Las 10 de 10 etapas del MVP 0.1** ya están completadas, cubiertas por **58 pruebas automatizadas (14 suites)**, desplegadas en producción en Vercel sobre Supabase real con Google Gemini y `pgvector` activos, y empaquetadas como APK real de Android con Capacitor 7.
