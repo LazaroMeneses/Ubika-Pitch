@@ -1,8 +1,9 @@
 # UBIKA — Pitch Deck Ejecutivo & Guión del Presentador
 
-> **Versión:** MVP 0.1 · Presentación detallada (10–12 minutos)  
+> **Versión:** MVP 0.1 (Etapas 1–9 + IA Gemini + Copiloto Operativo en vivo) · Presentación detallada (10–12 minutos)  
 > **Audiencia:** Mixta (Clientes Piloto B2B + Inversionistas)  
-> **Versión interactiva en vivo:** `https://ubika-nine.vercel.app/pitch` *(soporta Modo Presentación con teclado `←`/`→`, Modo Lectura continua, Guión con tecla `N` e impresión a PDF)*  
+> **MVP en producción:** `https://ubika-nine.vercel.app`  
+> **Pitch interactivo:** Soporta Modo Slides (`←`/`→`), Modo Lectura continua, Guión con tecla `N` e impresión a PDF.  
 > **Nota legal:** **UBIKA** es un nombre provisional sujeto a validación legal y de marca.
 
 ---
@@ -10,7 +11,7 @@
 ## Elevator Pitch (30 segundos)
 
 > **“Cada empresa sabe mucho más de lo que recuerda.”**  
-> Hoy las decisiones viven en reuniones, los procesos en carpetas dispersas y el contexto en la cabeza de pocas personas. **UBIKA** es una **Company Memory Platform** que conecta el conocimiento operativo de una empresa —documentos, procesos, proyectos y decisiones— en un espacio multi-tenant seguro donde los equipos consultan con evidencia verificable, sin reemplazar sus herramientas actuales ni depender de un único proveedor de IA.
+> Hoy las decisiones viven en reuniones, los procesos en carpetas dispersas y el contexto en la cabeza de pocas personas. **UBIKA** es una **Company Memory Platform** que conecta documentos, procesos, proyectos y decisiones en un espacio multi-tenant con búsqueda semántica (`pgvector`) y un **Copiloto Operativo** que no solo responde con evidencia trazable, sino que genera reportes ejecutivos y actualiza la operación bajo permisos RBAC y RLS — sin reemplazar tus herramientas ni depender de un único proveedor de IA.
 
 ---
 
@@ -19,7 +20,7 @@
 ### Slide 1 — Portada (`0:45 min`)
 - **Título:** *Tu empresa tiene memoria.* / *Your company has a memory.*
 - **Subtítulo:** *Conocimiento conectado. Inteligencia compartida.*
-- **Qué decir:** Presentar la categoría (**Company Memory Platform**) y la idea central: *una empresa no debería olvidar lo que aprende*. Aclarar desde el inicio que no es un chatbot genérico sino infraestructura de memoria operativa.
+- **Qué decir:** Presentar la categoría (**Company Memory Platform**) y la idea central: *una empresa no debería olvidar lo que aprende*. Destacar que ya existe un MVP en vivo con búsqueda semántica `pgvector`, IA Gemini y copiloto operativo multi-tenant.
 
 ### Slide 2 — El Problema (`1:00 min`)
 - **Título:** *La amnesia operativa cuesta tiempo, decisiones repetidas y dependencia crítica.*
@@ -33,92 +34,88 @@
 ### Slide 3 — Por qué las herramientas actuales no lo resuelven (`0:50 min`)
 - **Comparativa sobria:**
   - *Carpetas y almacenamiento en la nube:* guardan archivos, pero no relaciones entre procesos, decisiones y proyectos.
-  - *Buscadores tradicionales:* encuentran palabras sueltas, no respuestas con contexto operativo.
-  - *Chatbots de IA genéricos:* no respetan aislamiento multi-tenant ni permisos internos, mezclan información y responden con seguridad incluso cuando les falta evidencia.
+  - *Buscadores y wikis tradicionales:* dependen de palabras exactas y se desactualizan rápido.
+  - *Chatbots de IA genéricos:* mezclan contexto, ignoran permisos RBAC/RLS, inventan respuestas sin respaldo y no ejecutan cambios auditables sobre la operación real.
 
 ### Slide 4 — La Solución: UBIKA (`1:00 min`)
-- **Propuesta de valor:** Conectar el conocimiento que la empresa ya genera en un espacio organizado, seguro y consultable.
-- **Los 5 pilares:** Conexión · Memoria · Descubrimiento · Confianza · Acción.
-- **Principio de confianza:** UBIKA nunca aparenta saber algo que no puede demostrar.
+- **Propuesta de valor:** Conectar el conocimiento que la empresa ya genera en un espacio organizado, seguro, consultable y accionable.
+- **Los 5 pilares:** Conexión · Memoria · Descubrimiento · Confianza · **Acción (reportes y gestión operativa gobernada)**.
+- **Principio de confianza:** UBIKA nunca inventa evidencia y nunca borra registros sin confirmación explícita.
 
-### Slide 5 — Los 3 Casos de Uso Operativos (`1:45 min` · Interactivo en `/pitch`)
-- Mostrar las 3 pestañas interactivas *(claramente identificadas como escenario demostrativo del formato de respuesta)*:
+### Slide 5 — Casos de Uso Operativos (`1:45 min` · 4 pestañas interactivas)
+- Mostrar las 4 pestañas interactivas:
   1. **Recuperación de procesos:** *“¿Dónde está documentado el proceso para incorporar un nuevo empleado?”*
   2. **Recuperación de decisiones:** *“¿Qué acordamos en la última reunión sobre el proyecto?”*
   3. **Estado operativo:** *“Resume el estado de nuestros proyectos y los principales pendientes.”*
-- **Punto clave para enfatizar:** Cada respuesta separa visualmente:
-  - **Evidencia respaldada por fuentes** (con fragmento citado y referencia al documento),
-  - **Inferencia explicitada**,
-  - **Información no encontrada** (evitando alucinaciones).
+  4. **Copiloto Operativo y Reportes (En vivo):** *“Agrega dos pendientes clave al Proyecto Atlas y genera un reporte ejecutivo para guardar en Memory.”*
+- **Punto clave para enfatizar:** Respuestas con fuentes verificables y acción real bajo RBAC/RLS (exportar `.md`, guardar/indexar reporte en Memory en 1 clic, confirmar antes de cualquier eliminación).
 
-### Slide 6 — Producto y Experiencia del Workspace (`1:00 min`)
-- Módulos diseñados para operaciones reales:
-  - **Onboarding empresarial** (captura tamaño, área, retos, fuentes y objetivos).
-  - **Dashboard operativo real** (indicadores calculados en vivo desde Supabase, cero cifras simuladas).
-  - **Memory** (ciclo de vida documental `Uploaded → Processing → Indexed / Failed`).
-  - **UBIKA Assistant** (hilos persistidos, citas verificables y permisos respetados).
-  - **Projects · Decisions · Processes** (entidades operativas conectadas N:M a documentos).
-  - **Settings & RBAC** (gestión de miembros, códigos de invitación y 4 roles).
+### Slide 6 — Producto MVP 0.1 en Vivo (`1:00 min`)
+- **Los 6 módulos operativos ya funcionando en producción:**
+  - **Onboarding & Organizaciones** (registro instantáneo, alta en 3 pasos, invitaciones y selector multi-org).
+  - **Dashboard Operativo Real** (KPIs, cobertura documental y bitácora 100 % en vivo desde PostgreSQL).
+  - **Memory & Documents** (subida privada con SHA-256, extractores reales PDF/DOCX/TXT/MD, chunking + embeddings `pgvector` 1536d, inspector y Signed URLs).
+  - **UBIKA Assistant — Copiloto IA** (Google Gemini + búsqueda híbrida `pgvector`/FTS, reportes ejecutivos, acciones operativas en Projects/Decisions/Processes y Modo Demo separado).
+  - **Projects · Decisions · Processes** (CRUD completo con vínculos N:M hacia documentos de Memory).
+  - **Settings, RBAC & Cuenta Segura** (4 roles, invitaciones y borrado permanente verificado por contraseña preservando la memoria compartida).
 
 ### Slide 7 — Arquitectura Técnica Escalable (`1:10 min`)
-- **Cliente único Web + Android:** React 19 + TypeScript + Vite + Tailwind CSS + Capacitor Android (un solo código base).
-- **Backend multi-tenant:** Supabase (PostgreSQL + `pgvector` + FTS español + Auth + Storage privado + Edge Functions).
-- **Independencia del motor de IA:** Capa `MemoryEngineAdapter` que mantiene la memoria documental multi-tenant en Supabase y conecta el grafo de **Mycelium (`services/memory-api`)** mediante Edge Function proxy de solo lectura — cero *vendor lock-in*.
+- **Capa 1 — Cliente único Web Mobile-First + Android:** React 19 + TypeScript + Vite 6 + Tailwind v4 + experiencia móvil nativa (barra inferior de 5 pestañas) lista para Capacitor Android.
+- **Capa 2 — Backend multi-tenant:** Supabase (16 tablas con RLS, 8 migraciones SQL, `pgvector` 1536 dims + FTS español, Auth y Storage privado).
+- **Capa 3 — IA Serverless & Motor Intercambiable:** Rutas privadas `/api/*` en Vercel con Google Gemini (`gemini-flash-lite-latest` + `gemini-embedding-001`), verificación JWT + rol real en servidor y adaptadores `AIProviderAdapter` + `MemoryEngineAdapter` (proxy Mycelium) — cero *vendor lock-in*.
 
 ### Slide 8 — Seguridad Multi-Tenant y Gobierno (`1:00 min`)
-- **Row Level Security (RLS)** habilitado en las **16 tablas** desde el día 1.
-- **Claves foráneas compuestas `(organization_id, id)`** que impiden a nivel motor SQL vincular entidades entre organizaciones distintas.
-- **Storage privado** (`organization-documents`) servido únicamente con Signed URLs.
-- **RBAC completo** (`Owner`, `Admin`, `Miembro`, `Lector`) + protección SQL contra eliminación del último `Owner` + bitácora inmutable `activity_logs`.
-- **Cero secretos en cliente** (verificado mediante pruebas automatizadas en cada build).
+- **RLS activo en 16/16 tablas** + **claves foráneas compuestas `(organization_id, id)`** que impiden cruces inter-tenant a nivel SQL.
+- **Autoridad de IA gobernada en servidor:** `/api/assistant` lee el rol real desde `organization_members` bajo el JWT del usuario. El rol `Lector` no puede escribir ni desde la API ni desde el cliente; `Owner`/`Admin` confirman manualmente cualquier borrado en UI.
+- **Storage privado** (`organization-documents`) servido únicamente con Signed URLs + **bitácora inmutable** `activity_logs` + **cero secretos en cliente** validado en pruebas automatizadas.
 
 ### Slide 9 — Mercado Objetivo y Go-To-Market (`0:55 min`)
-- **ICP inicial:** Empresas medianas y startups B2B (11–250 personas) con conocimiento fragmentado entre Dirección, Operaciones, Tecnología y Comercial.
-- **Geografía:** Inicio enfocado en Venezuela y Latinoamérica (comunicación bilingüe ES/EN), con arquitectura SaaS preparada para escala global.
-- **Estrategia de entrada:** Pilotos guiados en operaciones internas sin exigir migración traumática de herramientas existentes.
+- **ICP inicial:** Startups en crecimiento y empresas medianas B2B (11–250 personas) con conocimiento fragmentado entre Dirección, Operaciones, Tecnología y Comercial.
+- **Geografía:** Entrada enfocada en Venezuela y Latinoamérica (ES/EN), con arquitectura SaaS preparada para escala global.
+- **Estrategia de entrada:** Pilotos guiados en operaciones internas sin exigir migración traumática de herramientas existentes (*Land & Expand*).
 
 ### Slide 10 — Modelo de Negocio SaaS (`0:45 min`)
-- **Estructura prevista (a calibrar con la cohorte piloto):**
-  - *Starter Operativo:* equipos pequeños centralizando manuales, decisiones y proyectos.
-  - *Growth Multi-área:* múltiples departamentos, mayor volumen documental indexado, permisos avanzados y conectores.
-  - *Enterprise:* aislamiento reforzado, políticas de retención, integraciones a medida y soporte dedicado.
+- **Estructura prevista (calibrable con la cohorte piloto):**
+  - *Starter Operativo:* equipos pequeños centralizando manuales, decisiones, proyectos y copiloto.
+  - *Growth Multi-área:* múltiples departamentos, mayor volumen vectorial, conectores externos y auditoría avanzada.
+  - *Enterprise:* aislamiento dedicado, elección de proveedor LLM/grafo, políticas de retención, SSO y SLA.
 
 ### Slide 11 — Estado Real Verificable y Roadmap (`1:00 min`)
-- **Ya construido y desplegado en producción (Etapas 1–6):**
-  - Identidad visual oficial, arquitectura documentada y base React/TS/Vite en Vercel.
-  - Esquema Supabase completo (16 tablas, `pgvector`, FTS, RLS y Storage privado).
-  - Autenticación persistente, Onboarding de 3 pasos, selector multi-organización.
-  - Dashboard conectado 100% a datos reales y Settings RBAC con invitaciones.
-  - Suite automatizada de pruebas (`Vitest`) + `typecheck` + `eslint` en verde.
-- **Hoja de ruta inmediata (Etapas 7–10):**
-  - **Etapa 7:** Carga real a Storage, extracción verificada (PDF/DOCX/TXT/MD) y chunking trazable.
-  - **Etapa 8:** UBIKA Assistant híbrido (`pgvector` + FTS) + proxy Mycelium + Modo Demo etiquetado.
-  - **Etapa 9:** Módulos operativos completos de Projects, Decisions y Processes.
-  - **Etapa 10:** Empaquetado nativo Android con Capacitor y APK de prueba.
+- **Ya construido y desplegado en producción (9 de 10 etapas — Etapas 1–9 + IA + Copiloto):**
+  - Workspace completo en `ubika-nine.vercel.app` con 10/10 servicios desacoplados.
+  - 16 tablas Supabase con RLS (8 migraciones), ingesta verificada PDF/DOCX/TXT/MD y vectores `pgvector` (1536d).
+  - Google Gemini en vivo vía `/api/*`, Copiloto Operativo con reportes y acciones RBAC, rediseño responsive móvil y eliminación segura de cuenta.
+  - **56 pruebas automatizadas (`Vitest`, 13 suites)** + `typecheck` + `eslint` (0 errores) en verde.
+- **Cierre inmediato y evolución Post-MVP:**
+  - **Etapa 10 (Próxima):** Empaquetado nativo Android con Capacitor + compilación de APK de prueba (JDK 21).
+  - **Fase 1.1 (Post-MVP):** Conectores automáticos externos (Google Drive, Notion, Slack) y despliegue productivo del proxy Mycelium.
+  - **Fase 1.2 (Escala B2B):** Cohorte de empresas piloto, calibración comercial y capacidades Enterprise (SSO/retención).
 
 ### Slide 12 — Llamado a la Acción (`0:45 min`)
-- **Para empresas piloto:** 4 semanas de validación operativa con documentos y decisiones reales en un entorno aislado.
-- **Para inversionistas y aliados:** Demo técnica en vivo y conversación sobre hoja de ruta y cohorte inicial.
+- **Para empresas piloto:** Registro directo en menos de un minuto para probar documentos, proyectos y copiloto operativo en un entorno aislado.
+- **Para inversionistas y aliados:** Demo técnica en vivo y conversación sobre cohorte inicial y Fase 1.1.
 - **Acceso directo en vivo:** `https://ubika-nine.vercel.app/auth/register`.
 
 ---
 
 ## Guión de Demo en Vivo (3 minutos opcionales tras el Slide 11)
 
-1. Abrir `https://ubika-nine.vercel.app/auth/login` e ingresar con la cuenta del espacio piloto.
-2. Mostrar el **Dashboard en vivo**: explicar que cada número (`0` o real) y cada evento de `Actividad reciente` sale en tiempo real de PostgreSQL bajo RLS.
-3. Abrir **Settings → Usuarios y roles**: mostrar la tabla real de miembros, la generación de un **código de invitación** y la **Matriz RBAC**.
-4. Mostrar el **selector multi-organización** en la barra lateral y explicar cómo cada empresa mantiene memoria y almacenamiento completamente aislados.
+1. Abrir `https://ubika-nine.vercel.app/auth/login` e ingresar al workspace piloto.
+2. Mostrar **Dashboard** y **Memory**: subir o inspeccionar un PDF/DOCX ya indexado en fragmentos trazables (`document_chunks`) con apertura vía Signed URL.
+3. Abrir **UBIKA Assistant** y ejecutar dos prompts en vivo:
+   - *“Agrega 2 pendientes clave a nuestro proyecto activo actual”* → mostrar la tarjeta de acción ejecutada + enlace directo `Ver en Projects`.
+   - *“Genera un reporte ejecutivo del estado actual de proyectos y procesos”* → mostrar el reporte Markdown y los botones **Copiar**, **`.md`** y **Guardar en Memory**.
+4. Mostrar **Settings → Usuarios y roles** (matriz RBAC y códigos de invitación) y el selector **multi-organización**.
 
 ---
 
 ## Preguntas Frecuentes Anticipadas (Q&A)
 
 1. **¿En qué se diferencia UBIKA de subir PDFs a ChatGPT o Claude?**  
-   UBIKA organiza memoria persistente multi-tenant por organización (proyectos, decisiones, procesos y documentos con permisos RBAC/RLS), conserva trazabilidad auditable hacia fragmentos originales, distingue hechos de inferencias/vacíos y no ata la empresa a un único modelo de IA.
-2. **¿Cómo evitan fugas de datos entre empresas clientes?**  
-   Todas las entidades llevan `organization_id`, todas las tablas exigen Row Level Security en PostgreSQL, las relaciones usan claves foráneas compuestas por organización y los archivos viven en un bucket privado accesible solo con Signed URLs verificadas.
-3. **¿Qué pasa si la empresa ya usa Google Drive, Notion o Slack?**  
-   UBIKA no reemplaza esas herramientas; se diseñó como capa de memoria conectada que consolida el conocimiento clave y sus relaciones sin forzar una migración destructiva.
+   UBIKA mantiene memoria institucional persistente multi-tenant (documentos con `pgvector`, proyectos, decisiones y procesos vinculados N:M), aplica permisos RBAC/RLS incluso dentro del servidor de IA, permite ejecutar cambios reales y guardar reportes de vuelta en Memory, y no ata la empresa a un único modelo.
+2. **¿Cómo evitan que la IA borre o modifique algo indebido?**  
+   El endpoint `/api/assistant` verifica el JWT de Supabase y lee el rol real desde PostgreSQL (`organization_members`). El rol `Lector` no puede escribir; cualquier actualización respeta RLS y queda en `activity_logs`; y toda eliminación se bloquea hasta confirmación manual explícita de un `Owner` o `Admin`.
+3. **¿Cómo evitan fugas de datos entre empresas clientes?**  
+   Todas las entidades llevan `organization_id`, las 16 tablas exigen Row Level Security, las relaciones usan claves compuestas `(organization_id, id)` y los archivos residen en un bucket privado accesible solo con Signed URLs verificadas.
 4. **¿Qué tan avanzado está el producto hoy?**  
-   Seis de diez etapas del MVP 0.1 ya están implementadas, probadas automáticamente y desplegadas en Vercel sobre Supabase real. Las cuatro etapas restantes completan la ingesta documental, el asistente híbrido, los módulos operativos y la app Android.
+   **Nueve de diez etapas del MVP 0.1** ya están implementadas, cubiertas por **56 pruebas automatizadas** y desplegadas en producción en Vercel sobre Supabase real con Google Gemini y `pgvector` activos. Solo resta la Etapa 10 (compilación del APK Android con Capacitor).

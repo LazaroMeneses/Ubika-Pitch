@@ -7,31 +7,31 @@ export function ArchitectureVisual() {
     {
       icon: Smartphone,
       tag: 'Capa 1 · Cliente Único',
-      title: 'Web + Android (Base de código única)',
+      title: 'Web Mobile-First + Android (Base única)',
       points: [
-        'React 19 + TypeScript estricto + Vite + Tailwind CSS v4',
-        'Capacitor Android con áreas seguras y persistencia de sesión',
-        'Servicios de dominio desacoplados + caché con React Query',
+        'React 19 + TypeScript estricto + Vite 6 + Tailwind CSS v4',
+        'UX móvil nativa (barra inferior de 5 pestañas y sheets) lista para Capacitor Android',
+        '10/10 servicios de dominio desacoplados + caché reactiva con React Query',
       ],
     },
     {
       icon: Database,
       tag: 'Capa 2 · Backend Multi-Tenant',
-      title: 'Supabase Platform (PostgreSQL + pgvector)',
+      title: 'Supabase (PostgreSQL + pgvector 1536d)',
       points: [
-        '16 tablas multi-tenant con Row Level Security y claves compuestas',
-        'Búsqueda híbrida: Full-Text Search español + embeddings pgvector',
-        'Storage privado segmentado por organization_id + Edge Functions',
+        '16 tablas multi-tenant, 8 migraciones SQL, RLS estricto y claves compuestas',
+        'Ingesta real PDF/DOCX/TXT/MD + búsqueda híbrida pgvector + FTS español',
+        'Storage privado segmentado por organization_id con Signed URLs y auditoría',
       ],
     },
     {
       icon: Layers,
-      tag: 'Capa 3 · Motor Intercambiable',
-      title: 'MemoryEngineAdapter (Sin vendor lock-in)',
+      tag: 'Capa 3 · IA Serverless & Grafo',
+      title: 'Vercel API Routes + Adaptadores (Sin Lock-In)',
       points: [
-        'Abstracción independiente de cualquier proveedor de IA o grafo',
-        'Adaptador contractual para Mycelium services/memory-api vía proxy',
-        'Claves privadas y tokens aislados 100% en entorno servidor',
+        'Google Gemini en vivo (gemini-flash-lite-latest + gemini-embedding-001) tras /api/*',
+        'Validación JWT + rol real en servidor, salida JSON estricta y filtro anti-alucinación',
+        'AIProviderAdapter y MemoryEngineAdapter (proxy Mycelium) 100% intercambiables',
       ],
     },
   ];
@@ -70,10 +70,11 @@ export function ArchitectureVisual() {
         <div className="flex items-center gap-3">
           <Server className="h-4 w-4 shrink-0 text-navy" />
           <p className="text-xs leading-relaxed text-ink-secondary">
-            <strong className="font-semibold text-navy">Decisión arquitectónica clave:</strong>{' '}
-            Mycelium (<code className="text-[11px]">services/memory-api</code>) es un grafo de solo
-            lectura en memoria; por eso UBIKA mantiene el almacenamiento e ingesta multi-tenant en
-            Supabase y lo conecta como enriquecedor de grafo desacoplado.
+            <strong className="font-semibold text-navy">Decisión arquitectónica verificada:</strong>{' '}
+            Las claves de IA y servicio viven exclusivamente en rutas serverless de Vercel (
+            <code className="text-[11px]">/api/*</code>), mientras Supabase conserva la memoria
+            documental multi-tenant con <code className="text-[11px]">pgvector</code> y Mycelium se
+            conecta como grafo opcional desacoplado.
           </p>
         </div>
         <Badge variant="verified" className="shrink-0">
@@ -88,21 +89,21 @@ export function SecurityVisual() {
   const pillars = [
     {
       icon: ShieldCheck,
-      title: 'Row Level Security en 16/16 tablas',
+      title: 'RLS 16/16 + Rol verificado en servidor IA',
       detail:
-        'Cada lectura y escritura valida membresía y rol en PostgreSQL mediante funciones SECURITY DEFINER. Un usuario nunca accede a datos de otra empresa.',
+        'Cada lectura, escritura y llamada a /api/assistant valida el JWT de Supabase y lee el rol real en organization_members. El rol Lector queda bloqueado para escrituras tanto en API como en cliente.',
     },
     {
       icon: Lock,
-      title: 'Integridad inter-tenant en motor SQL',
+      title: 'Integridad SQL y confirmación de borrado',
       detail:
-        'Claves foráneas compuestas (organization_id, id) hacen físicamente imposible asociar un documento de la Empresa A a un proyecto o decisión de la Empresa B.',
+        'Claves compuestas (organization_id, id) impiden cruces entre empresas. El Copiloto jamás elimina registros automáticamente: exige clic de confirmación exclusivo de Owner o Admin.',
     },
     {
       icon: Database,
-      title: 'Storage privado + Signed URLs + Auditoría',
+      title: 'Storage privado, auditoría y ciclo de cuenta',
       detail:
-        'Bucket privado organization-documents con rutas {org_id}/{doc_id}/{archivo}, bitácora append-only en activity_logs y cero claves secretas en el cliente.',
+        'Bucket privado con Signed URLs, bitácora append-only, cero claves secretas en frontend y eliminación de cuenta por contraseña que purga datos propios preservando la memoria compartida (ON DELETE SET NULL).',
     },
   ];
 
@@ -129,9 +130,9 @@ export function SecurityVisual() {
       <div className="rounded-xl border border-border-subtle bg-surface p-5 shadow-[var(--shadow-card)]">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-sans text-sm font-semibold text-navy">
-            Control de acceso basado en roles (RBAC verificado)
+            Control de acceso basado en roles (RBAC aplicado en RLS + Copiloto IA)
           </h3>
-          <span className="font-mono text-[11px] text-ink-muted">4 roles · 100% aplicados en RLS</span>
+          <span className="font-mono text-[11px] text-ink-muted">4 roles · 56 tests en verde</span>
         </div>
 
         <div className="mb-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">

@@ -4,7 +4,7 @@
 > *Connected knowledge. Shared intelligence.*  
 > *Aviso:* **UBIKA** es un nombre provisional sujeto a validación legal y de marca.
 
-Presentación ejecutiva interactiva de **12 diapositivas (10–12 min)** dirigida a **clientes piloto B2B e inversionistas**, conectada al MVP en producción en [ubika-nine.vercel.app](https://ubika-nine.vercel.app).
+Presentación ejecutiva interactiva de **12 diapositivas (10–12 min)** dirigida a **clientes piloto B2B e inversionistas**, conectada al MVP en producción en [ubika-nine.vercel.app](https://ubika-nine.vercel.app) (**9 de 10 etapas ya operativas en vivo**).
 
 ---
 
@@ -13,8 +13,12 @@ Presentación ejecutiva interactiva de **12 diapositivas (10–12 min)** dirigid
 - **Modo Slides** con navegación por teclado (`←` / `→` / `PageUp` / `PageDown`), barra de progreso y salto directo a cualquier diapositiva (`01` a `12`).
 - **Modo Lectura continua + exportación PDF** (`@media print` con salto de página por diapositiva).
 - **Guión del presentador** oculto por defecto (activar/ocultar con el botón **Guión** o la tecla `N`).
-- **Demostración interactiva de los 3 casos de uso operativos** (Incorporación de personal, Acuerdos de reunión y Estado de proyectos) mostrando evidencia respaldada, inferencias explicitadas e información faltante.
-- **Arquitectura técnica y seguridad multi-tenant (RLS + RBAC)** con enlace directo al MVP en vivo.
+- **Demostración interactiva de 4 escenarios operativos:**
+  1. Incorporación de personal (recuperación de procesos)
+  2. Acuerdos de reunión (recuperación de decisiones)
+  3. Estado operativo de proyectos y pendientes
+  4. **Copiloto Operativo + Reportes ejecutivos** (acciones gobernadas por RBAC + RLS, confirmación obligatoria antes de borrar y reportes exportables/guardables en Memory)
+- **Arquitectura técnica real (Supabase `pgvector` 1536d + Vercel `/api/*` + Google Gemini + Mycelium Adapter)** y matriz de seguridad multi-tenant (RLS 16/16 + 4 roles RBAC).
 - **Guión escrito completo, demo en vivo y Q&A:** [docs/PITCH_DECK.md](docs/PITCH_DECK.md).
 
 ---

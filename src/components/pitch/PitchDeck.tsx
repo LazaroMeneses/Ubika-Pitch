@@ -331,15 +331,20 @@ function renderSlideBody(slideId: string): ReactNode {
             </h1>
             <p className="max-w-2xl text-base leading-relaxed text-neutral-gray sm:text-lg">
               Una empresa no debería olvidar lo que aprende. Conectamos documentos, procesos,
-              proyectos y decisiones en una plataforma multi-tenant segura donde cada respuesta se
-              respalda en fuentes reales.
+              proyectos y decisiones en una plataforma multi-tenant con búsqueda semántica{' '}
+              <span className="text-cloud">pgvector</span> y un{' '}
+              <span className="text-cloud">Copiloto Operativo</span> que responde con fuentes,
+              genera reportes y ejecuta cambios bajo control RBAC.
             </p>
           </div>
 
           <div className="flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-2 text-xs text-neutral-gray">
               <span className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1">
-                Operaciones B2B
+                Gemini IA + pgvector
+              </span>
+              <span className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1">
+                Copiloto operativo
               </span>
               <span className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1">
                 Multi-tenant RLS
@@ -445,9 +450,10 @@ function renderSlideBody(slideId: string): ReactNode {
             </div>
             <p className="mt-2 text-sm leading-relaxed text-navy">
               Combina estructura operativa real (
-              <strong>Documentos + Proyectos + Decisiones + Procesos</strong>), recuperación con
-              citas trazables, aislamiento multi-tenant por permisos y arquitectura independiente
-              del proveedor de IA.
+              <strong>Documentos + Proyectos + Decisiones + Procesos</strong>), búsqueda híbrida{' '}
+              <strong>pgvector + FTS</strong> con fuentes trazables y un{' '}
+              <strong>Copiloto Operativo</strong> capaz de generar reportes y actualizar la
+              operación bajo RBAC y RLS, sin dependencia de un único proveedor de IA.
             </p>
           </div>
         </div>
@@ -476,7 +482,7 @@ function renderSlideBody(slideId: string): ReactNode {
               },
               {
                 title: '5. Acción',
-                desc: 'Transforma conocimiento disperso en resúmenes operativos y mejores decisiones.',
+                desc: 'Genera reportes exportables/guardables en Memory y actualiza proyectos, decisiones y procesos bajo RBAC.',
               },
             ].map((pillar) => (
               <div key={pillar.title} className="rounded-xl border border-border-subtle bg-cloud p-4">
@@ -490,9 +496,9 @@ function renderSlideBody(slideId: string): ReactNode {
             <div className="rounded-xl border border-border-subtle bg-surface p-5">
               <p className="font-mono text-[11px] uppercase text-mint-dark">Qué SÍ es UBIKA</p>
               <ul className="mt-2.5 space-y-2 text-xs text-navy">
-                <li>• Memoria operativa multi-tenant con trazabilidad hacia cada fuente original.</li>
-                <li>• Espacio conectado para procesos, proyectos, decisiones y documentos.</li>
-                <li>• Capa inteligente agnóstica del proveedor de modelos o grafos.</li>
+                <li>• Memoria operativa multi-tenant con citas trazables y búsqueda semántica.</li>
+                <li>• Copiloto que emite reportes ejecutivos y actualiza proyectos, decisiones y procesos.</li>
+                <li>• Capa de IA y grafos desacoplada sin lock-in y con gobierno RBAC/RLS.</li>
               </ul>
             </div>
             <div className="rounded-xl border border-border-subtle bg-surface p-5">
@@ -519,42 +525,42 @@ function renderSlideBody(slideId: string): ReactNode {
               name: 'Onboarding & Organizaciones',
               stage: 'Operativo (Etapa 5)',
               done: true,
-              desc: 'Alta de empresa en 3 pasos, captura de fuentes/retos/objetivos, códigos de invitación y selector multi-organización.',
+              desc: 'Registro instantáneo, alta de empresa en 3 pasos, códigos de invitación y selector multi-organización aislado.',
             },
             {
               icon: LayoutDashboard,
               name: 'Dashboard Operativo Real',
               stage: 'Operativo (Etapa 6)',
               done: true,
-              desc: 'Indicadores y bitácora calculados 100% desde tablas reales de Supabase (documentos, fuentes, proyectos, decisiones y actividad).',
-            },
-            {
-              icon: Settings,
-              name: 'Settings & Gobierno RBAC',
-              stage: 'Operativo (Etapa 6)',
-              done: true,
-              desc: 'Administración de perfil, empresa, miembros, roles (Owner/Admin/Miembro/Lector), invitaciones y seguridad de cuenta.',
+              desc: 'Indicadores, cobertura de memoria documental y bitácora calculados 100% en vivo desde PostgreSQL bajo RLS.',
             },
             {
               icon: Library,
               name: 'Memory & Documents',
-              stage: 'Siguiente (Etapa 7)',
-              done: false,
-              desc: 'Carga segura al bucket privado, parsers verificados (PDF/DOCX/TXT/MD), ciclo Uploaded → Indexed y trazabilidad por chunk.',
+              stage: 'Operativo (Etapa 7)',
+              done: true,
+              desc: 'Subida privada con SHA-256, parsers reales (PDF/DOCX/TXT/MD), chunking + vectores pgvector (1536d), inspector y Signed URLs.',
             },
             {
               icon: MessageSquareText,
-              name: 'UBIKA Assistant',
-              stage: 'Planificado (Etapa 8)',
-              done: false,
-              desc: 'Conversaciones persistidas con búsqueda híbrida (pgvector + FTS), citas verificables, proxy Mycelium y Modo Demo separado.',
+              name: 'UBIKA Assistant (Copiloto IA)',
+              stage: 'Operativo (Etapa 8 + IA)',
+              done: true,
+              desc: 'Gemini + pgvector en vivo: citas verificables, reportes exportables/guardables en Memory, acciones en proyectos/procesos/decisiones y Modo Demo separado.',
             },
             {
               icon: FolderKanban,
               name: 'Projects · Decisions · Processes',
-              stage: 'Planificado (Etapa 9)',
-              done: false,
-              desc: 'Gestión operativa de proyectos, acuerdos documentados y procedimientos vinculados N:M con documentos de respaldo.',
+              stage: 'Operativo (Etapa 9)',
+              done: true,
+              desc: 'CRUD operativo completo con responsables, pendientes/pasos, vínculos N:M con documentos de Memory y trazabilidad en tiempo real.',
+            },
+            {
+              icon: Settings,
+              name: 'Settings, RBAC & Cuenta Segura',
+              stage: 'Operativo (Etapa 6+)',
+              done: true,
+              desc: 'Gestión de perfil, empresa, 4 roles RBAC, invitaciones y borrado seguro de cuenta con contraseña preservando memoria compartida.',
             },
           ].map((mod) => {
             const Icon = mod.icon;
@@ -731,18 +737,17 @@ function renderSlideBody(slideId: string): ReactNode {
           <div className="rounded-xl border border-mint/30 bg-mint/5 p-5">
             <div className="flex items-center justify-between">
               <h2 className="font-sans text-base font-semibold text-navy">
-                Ya construido y desplegado (Etapas 1–6)
+                Ya construido y desplegado (Etapas 1–9)
               </h2>
               <Badge variant="verified">En vivo hoy</Badge>
             </div>
             <ul className="mt-4 space-y-2.5 text-xs text-navy">
               {[
-                'E1–E2: Auditoría real de Mycelium, arquitectura SaaS y modelo de datos documentado.',
-                'E3: Base React 19 + TypeScript + Vite + Tailwind + identidad y logos oficiales UBIKA.',
-                'E4: 16 tablas Supabase, pgvector, FTS español, 5 migraciones SQL, RLS y Storage privado.',
-                'E5: Supabase Auth, protección de rutas, Onboarding de 3 pasos y selector multi-org.',
-                'E6: Dashboard con métricas/actividad 100% reales y Settings RBAC con invitaciones.',
-                'Calidad: TypeScript estricto, ESLint (0 errores) y pruebas automatizadas en Vitest.',
+                'E1–E5: Arquitectura SaaS, 16 tablas Supabase con RLS (8 migraciones), Storage privado, Auth instantáneo y Onboarding multi-tenant.',
+                'E6–E7: Dashboard real, Settings RBAC, borrado seguro de cuenta e ingesta verificada PDF/DOCX/TXT/MD con chunking + vectores pgvector (1536d).',
+                'E8 + IA Gemini: UBIKA Assistant en producción (/api/* en Vercel) con búsqueda híbrida, reportes ejecutivos guardables en Memory y acciones operativas gobernadas por RBAC.',
+                'E9: Módulos completos de Projects, Decisions y Processes con vínculos N:M a documentos, diseño responsive móvil nativo y 10/10 servicios desacoplados.',
+                'Calidad verificada: TypeScript estricto, ESLint (0 errores) y 56 pruebas automatizadas en 13 suites Vitest en verde.',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-mint-dark" />
@@ -755,31 +760,26 @@ function renderSlideBody(slideId: string): ReactNode {
           <div className="rounded-xl border border-border-subtle bg-cloud p-5">
             <div className="flex items-center justify-between">
               <h2 className="font-sans text-base font-semibold text-navy">
-                Próximas entregas inmediatas (Etapas 7–10)
+                Cierre del MVP y evolución Post-MVP
               </h2>
-              <Badge variant="info">Hoja de ruta MVP</Badge>
+              <Badge variant="info">Siguiente entrega</Badge>
             </div>
             <ul className="mt-4 space-y-3 text-xs text-ink-secondary">
               {[
                 {
-                  stage: 'Etapa 7',
-                  title: 'Memory & Documents',
-                  desc: 'Subida real a Storage privado, extracción verificada (PDF/DOCX/TXT/MD), chunking trazable y Signed URLs.',
+                  stage: 'Etapa 10 · Próxima',
+                  title: 'App Android nativa con Capacitor (APK)',
+                  desc: 'Empaquetado de la misma base React móvil con áreas seguras, carga de archivos y compilación del APK de prueba (JDK 21).',
                 },
                 {
-                  stage: 'Etapa 8',
-                  title: 'UBIKA Assistant + Mycelium Proxy',
-                  desc: 'Recuperación híbrida pgvector + FTS, citas auditable, proxy servidor a memory-api y Modo Demo separado.',
+                  stage: 'Fase 1.1 · Post-MVP',
+                  title: 'Conectores externos y grafo Mycelium en vivo',
+                  desc: 'Sincronización guiada de fuentes corporativas (Google Drive, Notion, Slack) y despliegue productivo del proxy Mycelium.',
                 },
                 {
-                  stage: 'Etapa 9',
-                  title: 'Projects, Decisions y Processes',
-                  desc: 'CRUD operativo completo con trazabilidad documental N:M alimentando las consultas del asistente.',
-                },
-                {
-                  stage: 'Etapa 10',
-                  title: 'App Android con Capacitor',
-                  desc: 'Misma base React compilada a APK de prueba con áreas seguras, teclado y carga móvil.',
+                  stage: 'Fase 1.2 · Escala B2B',
+                  title: 'Cohorte piloto y capacidades Enterprise',
+                  desc: 'Calibración de planes SaaS con empresas piloto, SSO corporativo, políticas de retención documental y auditoría ampliada.',
                 },
               ].map((step) => (
                 <li key={step.stage} className="flex items-start gap-2.5">
@@ -814,8 +814,9 @@ function renderSlideBody(slideId: string): ReactNode {
                 Convierte el conocimiento disperso de tu empresa en memoria compartida.
               </h1>
               <p className="text-sm leading-relaxed text-neutral-gray sm:text-base">
-                Estamos invitando a empresas operativas piloto e inversionistas estratégicos a
-                probar el MVP en producción y acompañar el despliegue de las Etapas 7 a 10.
+                El workspace completo con Memory, búsqueda semántica y Copiloto Operativo ya está
+                en vivo hoy en producción. Invitamos a empresas piloto e inversionistas a probarlo
+                en minutos mientras cerramos el empaquetado Android (Etapa 10).
               </p>
               <div className="flex flex-wrap gap-3 pt-2 print:hidden">
                 <a
