@@ -11,7 +11,7 @@ export interface PitchReportDemo {
 }
 
 export interface PitchUseCase {
-  id: 'onboarding' | 'decisions' | 'projects' | 'copilot';
+  id: 'onboarding' | 'decisions' | 'projects' | 'copilot' | 'meetings';
   badge: string;
   label: string;
   question: string;
@@ -83,41 +83,41 @@ export const PITCH_SLIDES: readonly PitchSlideMeta[] = [
     number: 5,
     id: 'use-cases',
     eyebrow: '04 · Casos de uso operativos',
-    title: 'De consultar evidencia verificable a generar reportes y actualizar la operación.',
+    title: 'De videollamadas en vivo y evidencia trazable a reportes y acción gobernada.',
     duration: '1:45 min',
     audienceFocus: 'Clientes B2B',
     speakerNotes:
-      'Recorre las 4 pestañas interactivas: los 3 casos de memoria (Incorporación, Decisiones y Proyectos) más la 4ª pestaña de Copiloto Operativo y Reportes. Señala que el asistente ya ejecuta altas y ediciones en Projects, Decisions y Processes bajo permisos RBAC/RLS, exporta reportes Markdown a Memory en un clic y siempre exige confirmación visual antes de cualquier eliminación.',
+      'Recorre las 5 pestañas interactivas: Incorporación, Decisiones, Proyectos, Copiloto Operativo y la nueva pestaña de Reuniones WebRTC + Grafo Vivo. Destaca que el equipo se reúne por video dentro de UBIKA con transcripción en vivo y, al colgar, Gemini genera el acta indexada, extrae decisiones/proyectos y enciende nuevos nodos en el Grafo Vivo.',
   },
   {
     number: 6,
     id: 'product',
     eyebrow: '05 · Producto MVP 0.1 en vivo',
-    title: 'Los 6 módulos operativos ya construidos y conectados a datos reales.',
+    title: 'Los 8 módulos operativos ya construidos, interconectados y con datos reales.',
     duration: '1:00 min',
     audienceFocus: 'Clientes B2B',
     speakerNotes:
-      'Muestra que el workspace completo ya está operativo en producción en ubika-nine.vercel.app: Onboarding multi-tenant en 3 pasos, Dashboard 100% real, Memory con extracción real PDF/DOCX/TXT/MD y vectores pgvector, UBIKA Assistant con Google Gemini y autoridad operativa, Projects/Decisions/Processes con relaciones N:M y Settings con RBAC y seguridad de cuenta.',
+      'Muestra el ecosistema completo en ubika-nine.vercel.app: Onboarding por código único, Dashboard ejecutivo con Campana Proactiva de Salud (0–100%), Memory + Grafo Vivo interactivo, Salas de Reuniones WebRTC con síntesis IA, UBIKA Assistant con micrófono en vivo y paleta global Ctrl+K, Projects/Decisions/Processes y Settings con gobierno exclusivo del Owner.',
   },
   {
     number: 7,
     id: 'architecture',
     eyebrow: '06 · Arquitectura técnica',
-    title: 'SaaS multi-tenant con IA serverless, búsqueda vectorial pgvector y cero lock-in.',
+    title: 'SaaS multi-tenant con IA serverless, WebRTC Realtime, pgvector y cero lock-in.',
     duration: '1:10 min',
     audienceFocus: 'Técnico / Enterprise',
     speakerNotes:
-      'Destaca tres decisiones de ingeniería ya verificadas en producción: 1) Base única Web responsive móvil + App Android compilada con Capacitor 7 (APK real app.ubika.memory), 2) Supabase multi-tenant (16 tablas RLS, 8 migraciones, pgvector 1536 dims + FTS español + Storage privado), 3) Rutas privadas Vercel /api/* con Google Gemini (gemini-flash-lite-latest + gemini-embedding-001) tras adaptadores intercambiables (AIProviderAdapter y MemoryEngineAdapter para Mycelium).',
+      'Destaca tres decisiones de ingeniería verificadas: 1) Base única Web + App Android Capacitor 7 (APK real con cámara y micrófono habilitados), 2) Supabase multi-tenant (16 tablas RLS, 9 migraciones, Realtime Presence/Broadcast para salas WebRTC y pgvector 1536d + FTS), 3) Rutas privadas Vercel (/api/assistant, /api/meeting-extract, /api/embeddings) con Google Gemini.',
   },
   {
     number: 8,
     id: 'security',
     eyebrow: '07 · Seguridad y gobierno',
-    title: 'Aislamiento multi-tenant y control de autoridad desde la base de datos hasta la IA.',
+    title: 'Aislamiento multi-tenant, gobierno exclusivo del Owner y control sobre la IA.',
     duration: '1:00 min',
     audienceFocus: 'Técnico / Enterprise',
     speakerNotes:
-      'Para CTOs e inversionistas B2B, subraya que la seguridad gobierna incluso al asistente de IA: 16/16 tablas con RLS, claves compuestas (organization_id, id), validación de JWT y lectura del rol real en servidor (/api/assistant) antes de invocar Gemini, bloqueo estricto de escritura para rol Lector, confirmación obligatoria en UI para eliminaciones y borrado seguro de cuenta que preserva la memoria compartida.',
+      'Subraya que solo el Owner controla roles, cargos y departamentos (con invitación de un solo código), 16/16 tablas operan bajo RLS, /api/assistant y /api/meeting-extract validan JWT y rol real en servidor, el rol Lector queda bloqueado para escrituras y toda eliminación exige confirmación visual.',
   },
   {
     number: 9,
@@ -143,11 +143,11 @@ export const PITCH_SLIDES: readonly PitchSlideMeta[] = [
     number: 11,
     id: 'traction-roadmap',
     eyebrow: '10 · Estado real y Roadmap',
-    title: '10 de 10 etapas del MVP 0.1 completadas, probadas (58 tests), web en vivo y APK Android compilado.',
+    title: '10 de 10 etapas completadas + Reuniones WebRTC, Grafo Vivo, 67 tests y APK Android.',
     duration: '1:00 min',
     audienceFocus: 'Todos',
     speakerNotes:
-      'Aquí generas máxima credibilidad: el 100% del MVP 0.1 (10 de 10 etapas) está completado, verificado con 58 pruebas automatizadas en 14 suites, desplegado en producción en ubika-nine.vercel.app y empaquetado como APK real de Android con Capacitor 7 (app.ubika.memory). Lo siguiente es activar la cohorte piloto y sumar conectores externos en Fase 1.1.',
+      'Aquí generas máxima credibilidad: el 100% del MVP 0.1 más el ecosistema diferencial (Salas de Reuniones WebRTC + IA, Grafo Vivo de Memoria Conectada, Campana de Alertas Proactivas 0–100%, Semilla en 1 clic y Paleta Ctrl+K) está desplegado en ubika-nine.vercel.app, verificado con 67 pruebas automatizadas en 15 suites y empaquetado como APK nativa de Android.',
   },
   {
     number: 12,
@@ -281,6 +281,45 @@ export const PITCH_USE_CASES: readonly PitchUseCase[] = [
         sourceMeta: 'Gemini (gemini-flash-lite-latest) · Rol verificado en servidor',
         excerpt:
           '“Las acciones de escritura se ejecutan vía servicios con RLS; el rol Lector queda bloqueado tanto en API como en cliente.”',
+      },
+    ],
+  },
+  {
+    id: 'meetings',
+    badge: 'Caso 5 · Sala en Vivo WebRTC + Grafo Conectado',
+    label: 'Reuniones en vivo + Grafo',
+    question:
+      'Reunión por videollamada en UBIKA → Finalizar y resumir con IA → Conectar en el Grafo Vivo.',
+    summary:
+      'El equipo se reúne por video y voz directamente dentro de UBIKA con transcripción en vivo por participante. Al colgar, Gemini sintetiza los apuntes ejecutivos, indexa el acta en vectores y vincula decisiones, proyectos y procesos encendiendo nuevos nodos en el Grafo Vivo.',
+    executedActions: [
+      {
+        label: 'Acta indexada · Comité Estratégico Semanal (.md)',
+        detail:
+          'Generada automáticamente desde la videollamada WebRTC, fragmentada e indexada con vectores pgvector (1536d) en Memory.',
+      },
+      {
+        label: 'Nodos vinculados automáticamente en el Grafo Vivo',
+        detail:
+          '+2 decisiones aprobadas, +1 proyecto actualizado y +1 proceso SOP enlazados al acta y auditados por la Campana Proactiva de Salud.',
+      },
+    ],
+    reportPreview: {
+      title: 'Síntesis Ejecutiva Post-Reunión — Generada al colgar',
+      category: 'Decisiones y Actas · Indexado en Memory + Grafo Vivo',
+      highlights: [
+        'Acuerdo aprobado: Estandarizar contratos anuales B2B con SLA 99.9% garantizado.',
+        'Proyecto detectado: Migración Pasarela Multi-Moneda [Prioridad Crítica · 2 pendientes].',
+        'Proceso publicado: Protocolo de Respuesta a Incidentes S1 (<15 min) con 4 pasos verificables.',
+      ],
+    },
+    sourcedClaims: [
+      {
+        text: 'Transcripción atribuida por hablante sincronizada en tiempo real vía Supabase Realtime (Presence + Broadcast) durante la llamada WebRTC.',
+        sourceTitle: 'Sala en Vivo /meetings + /api/meeting-extract',
+        sourceMeta: 'WebRTC P2P + Supabase Realtime + Google Gemini JSON Schema',
+        excerpt:
+          '“[10:14] Ana Gómez: Acordamos aprobar el esquema anual corporativo con SLA 99.9% y vincular el nuevo protocolo operativo…”',
       },
     ],
   },

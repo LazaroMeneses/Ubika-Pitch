@@ -7,30 +7,30 @@ export function ArchitectureVisual() {
     {
       icon: Smartphone,
       tag: 'Capa 1 · Cliente Único',
-      title: 'Web Mobile-First + Android (Base única)',
+      title: 'Web Mobile-First + Android APK (Base única)',
       points: [
-        'React 19 + TypeScript estricto + Vite 6 + Tailwind CSS v4',
-        'App Android nativa compilada con Capacitor 7 (app.ubika.memory, APK real verificado)',
-        '10/10 servicios de dominio desacoplados + caché reactiva con React Query',
+        'React 19 + TypeScript estricto + Tailwind v4 + Buscador global Ctrl+K',
+        'Videollamadas WebRTC P2P + Dictado por voz en vivo + Grafo interactivo SVG',
+        'App Android nativa Capacitor 7 (APK con cámara, micrófono y teclado adaptativo)',
       ],
     },
     {
       icon: Database,
       tag: 'Capa 2 · Backend Multi-Tenant',
-      title: 'Supabase (PostgreSQL + pgvector 1536d)',
+      title: 'Supabase (PostgreSQL + Realtime + pgvector)',
       points: [
-        '16 tablas multi-tenant, 8 migraciones SQL, RLS estricto y claves compuestas',
-        'Ingesta real PDF/DOCX/TXT/MD + búsqueda híbrida pgvector + FTS español',
-        'Storage privado segmentado por organization_id con Signed URLs y auditoría',
+        '16 tablas multi-tenant, 9 migraciones SQL, RLS estricto y gobierno Owner-only',
+        'Supabase Realtime (Presence + Broadcast) para salas en vivo y subtítulos',
+        'Ingesta PDF/DOCX/TXT/MD + búsqueda híbrida pgvector (1536d) + Storage privado',
       ],
     },
     {
       icon: Layers,
       tag: 'Capa 3 · IA Serverless & Grafo',
-      title: 'Vercel API Routes + Adaptadores (Sin Lock-In)',
+      title: 'Vercel API Routes + Gemini (Sin Lock-In)',
       points: [
-        'Google Gemini en vivo (gemini-flash-lite-latest + gemini-embedding-001) tras /api/*',
-        'Validación JWT + rol real en servidor, salida JSON estricta y filtro anti-alucinación',
+        'Google Gemini en /api/assistant, /api/meeting-extract y /api/embeddings',
+        'Síntesis post-reunión automática, radar proactivo de brechas y filtro anti-alucinación',
         'AIProviderAdapter y MemoryEngineAdapter (proxy Mycelium) 100% intercambiables',
       ],
     },
@@ -132,7 +132,9 @@ export function SecurityVisual() {
           <h3 className="font-sans text-sm font-semibold text-navy">
             Control de acceso basado en roles (RBAC aplicado en RLS + Copiloto IA)
           </h3>
-          <span className="font-mono text-[11px] text-ink-muted">4 roles · 58 tests en verde</span>
+          <span className="font-mono text-[11px] text-ink-muted">
+            4 roles · Gobierno exclusivo Owner · 67 tests en verde
+          </span>
         </div>
 
         <div className="mb-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">

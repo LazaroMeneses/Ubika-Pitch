@@ -19,11 +19,11 @@ import {
   Presentation,
   Printer,
   ScrollText,
-  Settings,
   ShieldCheck,
   Sparkles,
   Target,
   Users,
+  Video,
   XCircle,
 } from 'lucide-react';
 import { UbikaMark } from '@/components/brand/UbikaMark';
@@ -344,13 +344,13 @@ function renderSlideBody(slideId: string): ReactNode {
                 Gemini IA + pgvector
               </span>
               <span className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1">
-                Copiloto operativo
+                Reuniones WebRTC + Actas IA
               </span>
               <span className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1">
-                Multi-tenant RLS
+                Grafo Vivo + Alertas Proactivas
               </span>
               <span className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1">
-                Web + Android (Capacitor)
+                Web + Android APK
               </span>
             </div>
             <p className="text-[11px] text-neutral-gray/80">
@@ -522,45 +522,45 @@ function renderSlideBody(slideId: string): ReactNode {
           {[
             {
               icon: Building2,
-              name: 'Onboarding & Organizaciones',
-              stage: 'Operativo (Etapa 5)',
+              name: 'Onboarding por Código Único & Empresas',
+              stage: 'Operativo (En vivo)',
               done: true,
-              desc: 'Registro instantáneo, alta de empresa en 3 pasos, códigos de invitación y selector multi-organización aislado.',
+              desc: 'Alta en 3 pasos, selector multiempresa aislado y unión instantánea con un único código preconfigurado por el Owner.',
             },
             {
               icon: LayoutDashboard,
-              name: 'Dashboard Operativo Real',
-              stage: 'Operativo (Etapa 6)',
+              name: 'Dashboard + Campana Proactiva de Salud',
+              stage: 'Operativo (En vivo)',
               done: true,
-              desc: 'Indicadores, cobertura de memoria documental y bitácora calculados 100% en vivo desde PostgreSQL bajo RLS.',
+              desc: 'KPIs reales, semilla empresarial en 1 clic y campana flotante (0–100%) que detecta proyectos en riesgo y decisiones obsoletas.',
             },
             {
               icon: Library,
-              name: 'Memory & Documents',
-              stage: 'Operativo (Etapa 7)',
+              name: 'Memory + Grafo Vivo Relacional',
+              stage: 'Operativo (En vivo)',
               done: true,
-              desc: 'Subida privada con SHA-256, parsers reales (PDF/DOCX/TXT/MD), chunking + vectores pgvector (1536d), inspector y Signed URLs.',
+              desc: 'Parsers reales (PDF/DOCX/TXT/MD), vectores pgvector (1536d) y constelación interactiva SVG que conecta toda la memoria.',
+            },
+            {
+              icon: Video,
+              name: 'Reuniones en Vivo WebRTC + Actas IA',
+              stage: 'Operativo (En vivo)',
+              done: true,
+              desc: 'Salas de video y voz nativas en UBIKA con transcripción por hablante y síntesis automática de actas, decisiones y proyectos al colgar.',
             },
             {
               icon: MessageSquareText,
-              name: 'UBIKA Assistant (Copiloto IA)',
-              stage: 'Operativo (Etapa 8 + IA)',
+              name: 'UBIKA Assistant + Voz + Ctrl+K',
+              stage: 'Operativo (Gemini IA)',
               done: true,
-              desc: 'Gemini + pgvector en vivo: citas verificables, reportes exportables/guardables en Memory, acciones en proyectos/procesos/decisiones y Modo Demo separado.',
+              desc: 'Copiloto con micrófono en vivo, buscador global Ctrl+K, citas verificables, reportes guardables en Memory y acciones bajo RBAC.',
             },
             {
               icon: FolderKanban,
-              name: 'Projects · Decisions · Processes',
-              stage: 'Operativo (Etapa 9)',
+              name: 'Projects · Decisions · Processes & RBAC',
+              stage: 'Operativo (En vivo)',
               done: true,
-              desc: 'CRUD operativo completo con responsables, pendientes/pasos, vínculos N:M con documentos de Memory y trazabilidad en tiempo real.',
-            },
-            {
-              icon: Settings,
-              name: 'Settings, RBAC & Cuenta Segura',
-              stage: 'Operativo (Etapa 6+)',
-              done: true,
-              desc: 'Gestión de perfil, empresa, 4 roles RBAC, invitaciones y borrado seguro de cuenta con contraseña preservando memoria compartida.',
+              desc: 'Gestión operativa con SideDrawer unificado, vínculos N:M documentales y gobierno exclusivo del Owner sobre roles y áreas.',
             },
           ].map((mod) => {
             const Icon = mod.icon;
@@ -743,11 +743,11 @@ function renderSlideBody(slideId: string): ReactNode {
             </div>
             <ul className="mt-4 space-y-2.5 text-xs text-navy">
               {[
-                'E1–E6: Arquitectura SaaS, 16 tablas Supabase con RLS (8 migraciones), Storage privado, Auth instantáneo, Onboarding multi-tenant, Dashboard real y Settings RBAC.',
-                'E7–E8 + IA Gemini: Ingesta verificada PDF/DOCX/TXT/MD + pgvector (1536d) y UBIKA Assistant en producción con reportes guardables en Memory y acciones gobernadas por RBAC.',
-                'E9: Módulos operativos completos de Projects, Decisions y Processes con vínculos N:M a documentos, borrado seguro de cuenta y 10/10 servicios desacoplados.',
-                'E10 (Android): App nativa Capacitor 7 (app.ubika.memory) con íconos y splash UBIKA, botón Atrás, StatusBar Deep Navy y APK debug real compilado con JDK 21.',
-                'Calidad verificada: TypeScript estricto, ESLint (0 errores) y 58 pruebas automatizadas en 14 suites Vitest en verde.',
+                'E1–E6: Arquitectura SaaS, 16 tablas Supabase con RLS (9 migraciones), gobierno exclusivo del Owner sobre roles/áreas e invitaciones por código único.',
+                'E7–E8 + Grafo Vivo: Ingesta PDF/DOCX/TXT/MD + pgvector (1536d), constelación interactiva de memoria conectada y buscador global Ctrl+K.',
+                'Reuniones en Vivo + Copiloto Gemini: Videollamadas WebRTC con transcripción en vivo, síntesis post-reunión automática, reportes guardables y campana de alertas (0–100%).',
+                'E9–E10 (Web + Android): Módulos Projects/Decisions/Processes con SideDrawer unificado y APK nativa Capacitor 7 (app.ubika.memory) con cámara y micrófono.',
+                'Calidad verificada: TypeScript estricto, ESLint (0 errores) y 67 pruebas automatizadas en 15 suites Vitest en verde.',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-mint-dark" />

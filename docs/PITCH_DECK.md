@@ -42,22 +42,23 @@
 - **Los 5 pilares:** Conexión · Memoria · Descubrimiento · Confianza · **Acción (reportes y gestión operativa gobernada)**.
 - **Principio de confianza:** UBIKA nunca inventa evidencia y nunca borra registros sin confirmación explícita.
 
-### Slide 5 — Casos de Uso Operativos (`1:45 min` · 4 pestañas interactivas)
-- Mostrar las 4 pestañas interactivas:
+### Slide 5 — Casos de Uso Operativos (`1:45 min` · 5 pestañas interactivas)
+- Mostrar las 5 pestañas interactivas:
   1. **Recuperación de procesos:** *“¿Dónde está documentado el proceso para incorporar un nuevo empleado?”*
   2. **Recuperación de decisiones:** *“¿Qué acordamos en la última reunión sobre el proyecto?”*
   3. **Estado operativo:** *“Resume el estado de nuestros proyectos y los principales pendientes.”*
   4. **Copiloto Operativo y Reportes (En vivo):** *“Agrega dos pendientes clave al Proyecto Atlas y genera un reporte ejecutivo para guardar en Memory.”*
-- **Punto clave para enfatizar:** Respuestas con fuentes verificables y acción real bajo RBAC/RLS (exportar `.md`, guardar/indexar reporte en Memory en 1 clic, confirmar antes de cualquier eliminación).
+  5. **Reuniones en Vivo WebRTC + Grafo Vivo:** Videollamada en la plataforma con transcripción en tiempo real por hablante y síntesis automática al colgar hacia Memory, Decisiones, Proyectos y el Grafo Vivo.
+- **Punto clave para enfatizar:** Respuestas con fuentes verificables, captura automática mientras el equipo trabaja y acción real bajo RBAC/RLS.
 
 ### Slide 6 — Producto MVP 0.1 en Vivo (`1:00 min`)
-- **Los 6 módulos operativos ya funcionando en producción:**
-  - **Onboarding & Organizaciones** (registro instantáneo, alta en 3 pasos, invitaciones y selector multi-org).
-  - **Dashboard Operativo Real** (KPIs, cobertura documental y bitácora 100 % en vivo desde PostgreSQL).
-  - **Memory & Documents** (subida privada con SHA-256, extractores reales PDF/DOCX/TXT/MD, chunking + embeddings `pgvector` 1536d, inspector y Signed URLs).
-  - **UBIKA Assistant — Copiloto IA** (Google Gemini + búsqueda híbrida `pgvector`/FTS, reportes ejecutivos, acciones operativas en Projects/Decisions/Processes y Modo Demo separado).
-  - **Projects · Decisions · Processes** (CRUD completo con vínculos N:M hacia documentos de Memory).
-  - **Settings, RBAC & Cuenta Segura** (4 roles, invitaciones y borrado permanente verificado por contraseña preservando la memoria compartida).
+- **Los 8 módulos operativos ya funcionando en producción:**
+  - **Onboarding por Código Único & Organizaciones** (alta en 3 pasos y unión instantánea con un solo código preconfigurado por el Owner).
+  - **Dashboard Ejecutivo + Campana Proactiva de Salud (`0–100%`)** (KPIs reales, semilla empresarial en 1 clic y detección proactiva de proyectos en riesgo y decisiones obsoletas).
+  - **Memory & Grafo Vivo** (subida privada con SHA-256, extractores PDF/DOCX/TXT/MD, embeddings `pgvector` 1536d y mapa interactivo SVG de entidades conectadas).
+  - **Reuniones en Vivo (`WebRTC + IA`)** (salas de videollamada y voz con subtítulos por participante y cierre automático de actas con Gemini).
+  - **UBIKA Assistant — Copiloto IA + Voz + `Ctrl+K`** (Google Gemini + búsqueda híbrida `pgvector`/FTS, dictado por micrófono, reportes ejecutivos y acciones operativas).
+  - **Projects · Decisions · Processes & Settings RBAC** (`SideDrawer` unificado, vínculos N:M documentales y gobierno exclusivo del Owner sobre roles y departamentos).
 
 ### Slide 7 — Arquitectura Técnica Escalable (`1:10 min`)
 - **Capa 1 — Cliente único Web Mobile-First + Android:** React 19 + TypeScript + Vite 6 + Tailwind v4 + experiencia móvil nativa (barra inferior de 5 pestañas) lista para Capacitor Android.
