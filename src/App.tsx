@@ -1,5 +1,5 @@
-import { PitchDeck } from '@/components/pitch/PitchDeck';
+import { UbikaLandingPage } from '@/components/landing/UbikaLandingPage';
 
 export function App() {
-  return <PitchDeck />;
+  return <UbikaLandingPage />;
 }
